@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    width:350px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    color:#004AAD;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#25D366;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#128C7E;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>जानकारी भरें</h2>
+
+    <input type="text" id="name" placeholder="पूरा नाम" required>
+
+    <input type="tel" id="mobile" placeholder="मोबाइल नंबर" required>
+
+    <textarea id="address" placeholder="पूरा पता" rows="4"></textarea>
+
+    <button onclick="sendWhatsApp()">Submit</button>
+</div>
+
+<script>
+function sendWhatsApp(){
+
+    let name = document.getElementById("name").value;
+    let mobile = document.getElementById("mobile").value;
+    let address = document.getElementById("address").value;
+
+    let message =
+`new form 
+
+नाम: ${name}
+मोबाइल: ${mobile}
+पता: ${address}`;
+
+    let whatsappURL =
+`https://wa.me/919984892174?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank");
+}
+</script>
+
+</body>
+</html>
